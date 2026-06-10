@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Basha Automobiles & Lubricants — Udupi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --panel: #1a1a1a;
+    --card: #222222;
+    --orange: #FF6B00;
+    --yellow: #FFD600;
+    --white: #f5f0e8;
+    --muted: #888;
+    --border: rgba(255,107,0,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem; height: 64px;
+  }
+
+  .nav-logo-wrap { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 4px; color: var(--orange);
+  }
+  .nav-logo-sub {
+    font-size: 0.5rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--muted); margin-top: 1px;
+  }
+
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange); color: var(--black);
+    border: none; padding: 0.5rem 1.1rem;
+    font-family: 'Barlow', sans-serif; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--yellow); }
+
+  .nav-hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--white); border-radius: 2px; transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: rgba(10,10,10,0.98); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); z-index: 99;
+    flex-direction: column; padding: 1.5rem;
+    gap: 1.25rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color 0.2s; padding: 0.25rem 0;
+  }
+  .mobile-menu a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 80px 0 0;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,107,0,0.03) 0px, rgba(255,107,0,0.03) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(0deg, rgba(255,107,0,0.03) 0px, rgba(255,107,0,0.03) 1px, transparent 1px, transparent 60px);
+  }
+
+  .hero-accent {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,107,0,0.11) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-left {
+    position: relative; z-index: 1;
+    padding: 4rem 2rem 4rem 4rem;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--orange);
+    border: 1px solid var(--orange); padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .store-name-hero {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95; letter-spacing: 3px; margin-bottom: 0.4rem;
+  }
+  .store-name-hero .al { color: var(--yellow); }
+  .store-name-hero .basha { color: var(--orange); }
+  .store-name-hero .sub {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+    color: transparent; letter-spacing: 4px; display: block; margin-top: 0.3rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem; color: var(--muted); line-height: 1.7;
+    max-width: 400px; margin: 1.25rem 0 2rem;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 600; }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--orange); color: var(--black);
+    border: none; padding: 0.85rem 1.75rem;
+    font-family: 'Barlow', sans-serif; font-weight: 700;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--yellow); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25); padding: 0.85rem 1.75rem;
+    font-family: 'Barlow', sans-serif; font-weight: 700;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    border-top: 1px solid var(--border); padding-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--orange); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-top: 0.2rem;
+  }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    padding: 4rem 3rem 4rem 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .engine-visual { position: relative; width: 320px; height: 320px; }
+
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid var(--border);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    animation: spin linear infinite;
+  }
+  .ring-1 { width: 300px; height: 300px; animation-duration: 22s; border-style: dashed; }
+  .ring-2 { width: 220px; height: 220px; animation-duration: 16s; animation-direction: reverse; border-color: rgba(255,214,0,0.1); }
+  .ring-3 { width: 140px; height: 140px; animation-duration: 10s; }
+
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .orbit-dot {
+    position: absolute; width: 9px; height: 9px;
+    background: var(--orange); border-radius: 50%;
+    top: 0; left: 50%; transform: translateX(-50%);
+  }
+
+  .center-emblem {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .emblem-ab {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 4px; color: var(--orange); line-height: 1;
+  }
+  .emblem-dot { width: 7px; height: 7px; background: var(--yellow); border-radius: 50%; }
+  .emblem-line {
+    font-size: 0.5rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.35rem 0.6rem; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--orange);
+    white-space: nowrap; animation: floatUpDown 3s ease-in-out infinite;
+  }
+  .floating-tag:nth-child(2) { top: 12%; left: -10px; animation-delay: 0s; }
+  .floating-tag:nth-child(3) { top: 42%; right: -20px; animation-delay: 1.2s; }
+  .floating-tag:nth-child(4) { bottom: 18%; left: 5px; animation-delay: 2.1s; }
+
+  @keyframes floatUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--orange); padding: 0.55rem 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: tickerMove 28s linear infinite;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 3px;
+    color: var(--black); text-transform: uppercase;
+  }
+  @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    display: grid; grid-template-columns: 1fr 2px 1fr;
+    background: var(--panel);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .about-divider { background: var(--border); }
+  .about-half { padding: 2.5rem 3rem; }
+
+  .about-eyebrow {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 0.5rem;
+  }
+  .about-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; letter-spacing: 2px; line-height: 1; margin-bottom: 0.75rem;
+  }
+  .about-text { font-size: 0.87rem; color: var(--muted); line-height: 1.8; }
+
+  .about-address { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .addr-row { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.85rem; }
+  .addr-icon { color: var(--orange); flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+  .addr-label { color: var(--muted); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; }
+  .addr-val { color: var(--white); margin-top: 0.1rem; font-weight: 500; line-height: 1.5; }
+
+  /* PRODUCTS */
+  .section { padding: 5rem 4rem; }
+  .section-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 2px; line-height: 1; margin-bottom: 0.5rem;
+  }
+  .section-title em { color: var(--orange); font-style: normal; }
+  .section-sub { color: var(--muted); max-width: 460px; line-height: 1.7; margin-bottom: 2.5rem; font-size: 0.9rem; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; background: var(--border);
+  }
+
+  .product-card {
+    background: var(--panel); padding: 1.75rem;
+    cursor: pointer; transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover { background: var(--card); }
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,107,0,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 1.35rem;
+  }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .product-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .product-badge {
+    display: inline-block; margin-top: 0.75rem;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange);
+    border: 1px solid rgba(255,107,0,0.3); padding: 0.18rem 0.45rem;
+  }
+
+  /* SPARE STRIP */
+  .spare-strip {
+    background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .spare-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; letter-spacing: 2px; color: var(--orange); line-height: 1; margin-bottom: 0.75rem;
+  }
+  .spare-sub { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+  .spare-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .spare-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.9rem 1rem; border: 1px solid var(--border);
+    background: var(--card); transition: border-color 0.2s;
+  }
+  .spare-item:hover { border-color: var(--orange); }
+  .spare-icon {
+    width: 36px; height: 36px;
+    background: var(--orange); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .spare-name { font-weight: 600; font-size: 0.87rem; text-transform: uppercase; letter-spacing: 1px; }
+  .spare-sub2 { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+
+  /* WHY US */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;
+  }
+  .why-card {
+    position: relative; padding: 1.75rem;
+    border: 1px solid var(--border); background: var(--panel);
+    transition: border-color 0.2s;
+  }
+  .why-card:hover { border-color: rgba(255,107,0,0.5); }
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: rgba(255,107,0,0.07);
+    position: absolute; top: -0.5rem; right: 0.75rem;
+    line-height: 1; user-select: none;
+  }
+  .why-icon { font-size: 1.35rem; margin-bottom: 0.75rem; }
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.92rem; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 0.4rem; color: var(--white);
+  }
+  .why-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT CTA */
+  .contact-cta {
+    background: var(--orange); padding: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    color: var(--black); letter-spacing: 2px; line-height: 1;
+  }
+  .cta-sub { color: rgba(0,0,0,0.55); margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.7; }
+
+  .contact-cards { display: flex; flex-direction: column; gap: 0.85rem; }
+  .contact-card {
+    display: flex; align-items: flex-start; gap: 0.9rem;
+    padding: 1rem; background: rgba(0,0,0,0.12);
+    transition: background 0.2s; cursor: pointer;
+  }
+  .contact-card:hover { background: rgba(0,0,0,0.2); }
+  .cc-icon {
+    width: 34px; height: 34px; background: var(--black); color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cc-label {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 0.2rem;
+  }
+  .cc-value { font-weight: 700; color: var(--black); font-size: 0.88rem; line-height: 1.5; }
+
+  /* MAP HINT */
+  .map-hint {
+    background: var(--panel); border-top: 1px solid var(--border);
+    padding: 1.75rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .map-address { font-size: 0.82rem; color: var(--muted); line-height: 1.7; max-width: 500px; }
+  .map-address strong { color: var(--white); display: block; margin-bottom: 0.2rem; font-size: 0.88rem; }
+  .map-btn {
+    background: transparent; color: var(--orange);
+    border: 1px solid var(--border); padding: 0.65rem 1.4rem;
+    font-family: 'Barlow', sans-serif; font-weight: 700;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .map-btn:hover { background: rgba(255,107,0,0.1); border-color: var(--orange); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 1.75rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo-wrap { display: flex; flex-direction: column; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 3px; color: var(--orange); }
+  .footer-logo-sub { font-size: 0.52rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .footer-copy { font-size: 0.7rem; color: var(--muted); }
+  .footer-nums { display: flex; flex-direction: column; gap: 0.2rem; text-align: right; }
+  .footer-num { font-size: 0.75rem; font-weight: 600; color: var(--orange); letter-spacing: 1px; }
+
+  /* WHATSAPP */
+  .whatsapp-float {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+    width: 52px; height: 52px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 18px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 4px 28px rgba(37,211,102,0.6); }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===================== MOBILE RESPONSIVE ===================== */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+
+    /* HERO mobile */
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-top: 64px;
+    }
+    .hero-right { display: none; }
+    .hero-accent { display: none; }
+    .hero-left {
+      padding: 2.5rem 1.25rem 2.5rem;
+      text-align: center;
+    }
+    .hero-tagline { max-width: 100%; margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; gap: 2rem; }
+    .hero-tag { font-size: 0.6rem; }
+
+    /* ABOUT mobile */
+    .about-strip { grid-template-columns: 1fr; }
+    .about-divider { display: none; }
+    .about-half { padding: 2rem 1.25rem; }
+    .about-half:first-child { border-bottom: 1px solid var(--border); }
+
+    /* SECTION padding mobile */
+    .section { padding: 3rem 1.25rem; }
+
+    /* PRODUCTS grid mobile */
+    .products-grid { grid-template-columns: 1fr 1fr; }
+
+    /* SPARE STRIP mobile */
+    .spare-strip { grid-template-columns: 1fr; padding: 2.5rem 1.25rem; gap: 2rem; }
+
+    /* WHY GRID mobile */
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .why-card { padding: 1.25rem; }
+
+    /* CONTACT CTA mobile */
+    .contact-cta { grid-template-columns: 1fr; padding: 2.5rem 1.25rem; gap: 2rem; }
+
+    /* MAP HINT mobile */
+    .map-hint { padding: 1.5rem 1.25rem; flex-direction: column; align-items: flex-start; }
+
+    /* FOOTER mobile */
+    footer { padding: 1.5rem 1.25rem; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .footer-nums { text-align: left; }
+  }
+
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .store-name-hero { font-size: 2.8rem; }
+    .hero-stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-wrap">
+    <div class="nav-logo-main">AL BASHA</div>
+    <div class="nav-logo-sub">Automobiles & Lubricants</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#parts">3W Parts</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.location.href='tel:9663619462'">Call Now</button>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#parts" onclick="closeMenu()">3W Parts</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="tel:9663619462" style="color: var(--orange);">📞 96636 19462</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">📍 Udupi's Trusted Auto Store — NH-66</div>
+    <h1 class="store-name-hero">
+      <span class="al">AL </span><span class="basha">BASHA</span>
+      <span class="sub">Automobiles & Lubricants</span>
+    </h1>
+    <p class="hero-tagline">
+      Your one-stop shop for <strong>engine oils, lubricants, 3-wheeler body parts, grease, fluids, cotton waste</strong> and more — right on the Ambalpady Bypass, Udupi.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Our Products</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">SKUs in Stock</div>
+      </div>
+      <div>
+        <div class="stat-num">3W</div>
+        <div class="stat-label">Specialist Parts</div>
+      </div>
+      <div>
+        <div class="stat-num">B2B</div>
+        <div class="stat-label">Bulk Supply</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="engine-visual">
+      <div class="ring ring-1"><div class="orbit-dot"></div></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="center-emblem">
+        <div class="emblem-ab">AB</div>
+        <div class="emblem-dot"></div>
+        <div class="emblem-line">Udupi NH-66</div>
+      </div>
+      <div class="floating-tag">Engine Oils</div>
+      <div class="floating-tag">3W Body Parts</div>
+      <div class="floating-tag">Grease & Fluids</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    ⚙ Castrol &nbsp;•&nbsp; Gulf &nbsp;•&nbsp; Servo &nbsp;•&nbsp; HP Lubricants &nbsp;•&nbsp; 3-Wheeler Body Parts &nbsp;•&nbsp; Cotton Waste &nbsp;•&nbsp; White Waste &nbsp;•&nbsp; Industrial Grease &nbsp;•&nbsp; Brake Fluid &nbsp;•&nbsp; Coolants &nbsp;•&nbsp; Auto Mats &nbsp;•&nbsp; Gear Oil &nbsp;•&nbsp; Transmission Oil &nbsp;•&nbsp; Hydraulic Oil &nbsp;&nbsp;&nbsp;&nbsp;
+    ⚙ Castrol &nbsp;•&nbsp; Gulf &nbsp;•&nbsp; Servo &nbsp;•&nbsp; HP Lubricants &nbsp;•&nbsp; 3-Wheeler Body Parts &nbsp;•&nbsp; Cotton Waste &nbsp;•&nbsp; White Waste &nbsp;•&nbsp; Industrial Grease &nbsp;•&nbsp; Brake Fluid &nbsp;•&nbsp; Coolants &nbsp;•&nbsp; Auto Mats &nbsp;•&nbsp; Gear Oil &nbsp;•&nbsp; Transmission Oil &nbsp;•&nbsp; Hydraulic Oil &nbsp;&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-half">
+    <div class="about-eyebrow">About the Store</div>
+    <div class="about-heading">YOUR NEIGHBOURHOOD AUTO EXPERT</div>
+    <p class="about-text">Al Basha Automobiles & Lubricants is Udupi's go-to destination for premium lubricants, genuine auto parts, and workshop essentials. Located strategically on NH-66 Ambalpady Bypass — serving mechanics, fleet owners, and everyday drivers across Udupi and Mangaluru.</p>
+  </div>
+  <div class="about-divider"></div>
+  <div class="about-half">
+    <div class="about-eyebrow">Find Us Here</div>
+    <div class="about-heading">UDUPI, NH-66</div>
+    <div class="about-address">
+      <div class="addr-row">
+        <span class="addr-icon">📍</span>
+        <div>
+          <div class="addr-label">Address</div>
+          <div class="addr-val">Near Shamili Auditorium, Kalikamba Nagar,<br>NH-66, Ambalpady Bypass,<br>Udupi, Karnataka – 576103</div>
+        </div>
+      </div>
+      <div class="addr-row">
+        <span class="addr-icon">📞</span>
+        <div>
+          <div class="addr-label">Phone</div>
+          <div class="addr-val"><a href="tel:9663619462" style="color:var(--white);text-decoration:none;">96636 19462</a> &nbsp;|&nbsp; <a href="tel:9035640749" style="color:var(--white);text-decoration:none;">90356 40749</a></div>
+        </div>
+      </div>
+      <div class="addr-row">
+        <span class="addr-icon">🕐</span>
+        <div>
+          <div class="addr-label">Business Hours</div>
+          <div class="addr-val">Mon–Sat: 10:00 AM – 6:00 PM<br><span style="color:var(--muted);font-size:0.82rem;">Sundays closed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label">Full Product Range</div>
+  <h2 class="section-title">WHAT WE <em>STOCK</em></h2>
+  <p class="section-sub">Everything from engine oils to 3-wheeler floor mats — genuine products at wholesale and retail pricing.</p>
+
+  <div class="products-grid fade-in">
+    <div class="product-card">
+      <div class="product-icon">🛢️</div>
+      <div class="product-name">Lubricants & Engine Oils</div>
+      <div class="product-desc">Castrol, Gulf, Servo, HP — all grades. 2W, 3W, 4W, diesel and petrol. Retail and bulk supply.</div>
+      <div class="product-badge">Top Seller</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔩</div>
+      <div class="product-name">3-Wheeler Body Parts</div>
+      <div class="product-desc">Panels, bumpers, roof sections, side covers, doors — for popular 3-wheeler auto models.</div>
+      <div class="product-badge">Wide Range</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🧴</div>
+      <div class="product-name">Automotive Fluids</div>
+      <div class="product-desc">Brake fluid, coolant, power steering fluid, transmission oil, hydraulic oil — all grades available.</div>
+      <div class="product-badge">All Grades</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">⚙️</div>
+      <div class="product-name">Industrial Grease</div>
+      <div class="product-desc">Lithium grease, EP grease, high-temp variants for heavy use, commercial fleets and workshops.</div>
+      <div class="product-badge">Bulk Available</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🧹</div>
+      <div class="product-name">Cotton & White Waste</div>
+      <div class="product-desc">Industrial-grade cotton waste and white waste — essential for workshop cleaning and wiping.</div>
+      <div class="product-badge">Workshop Must-Have</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🚗</div>
+      <div class="product-name">3-Wheeler Floor Mats</div>
+      <div class="product-desc">Durable rubber and PVC mats, custom-fit for auto-rickshaws and 3-wheeler cabs.</div>
+      <div class="product-badge">Fits All Models</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPARE STRIP -->
+<div class="spare-strip fade-in" id="parts">
+  <div>
+    <div class="section-label">Quick Stock Finder</div>
+    <div class="spare-title">3-WHEELER SPARE ESSENTIALS</div>
+    <p class="spare-sub">Running a garage or auto stand? Call us directly — we supply most 3-wheeler spares same day. Bulk orders welcome with credit facility for regular buyers.</p>
+    <a href="tel:9663619462" class="btn-primary" style="margin-top:1.5rem;display:inline-block;">📞 Call: 96636 19462</a>
+  </div>
+  <div class="spare-items">
+    <div class="spare-item">
+      <div class="spare-icon">⚡</div>
+      <div>
+        <div class="spare-name">Gear Oil & Diff Oil</div>
+        <div class="spare-sub2">EP90, EP140 and more</div>
+      </div>
+    </div>
+    <div class="spare-item">
+      <div class="spare-icon">🔩</div>
+      <div>
+        <div class="spare-name">Body Panels & Covers</div>
+        <div class="spare-sub2">All popular 3W models</div>
+      </div>
+    </div>
+    <div class="spare-item">
+      <div class="spare-icon">🧴</div>
+      <div>
+        <div class="spare-name">Coolants & Brake Fluids</div>
+        <div class="spare-sub2">DOT 3, DOT 4 and more</div>
+      </div>
+    </div>
+    <div class="spare-item">
+      <div class="spare-icon">🧹</div>
+      <div>
+        <div class="spare-name">Cotton & White Waste</div>
+        <div class="spare-sub2">Bulk supply for workshops</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY AL BASHA -->
+<section class="section" id="why">
+  <div class="section-label">Our Promise</div>
+  <h2 class="section-title">WHY <em>AL BASHA</em></h2>
+  <p class="section-sub">We're not just a store. We're the partner every mechanic and fleet owner in Udupi trusts.</p>
+  <div class="why-grid fade-in">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-icon">✅</div>
+      <div class="why-title">Genuine Products Only</div>
+      <div class="why-desc">No duplicates. Every product sourced directly from authorized distributors and trusted brands.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-icon">💰</div>
+      <div class="why-title">Wholesale Pricing</div>
+      <div class="why-desc">Special rates for garages, auto stands, and repeat buyers. Credit facility for regular customers.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-icon">📍</div>
+      <div class="why-title">Prime NH-66 Location</div>
+      <div class="why-desc">Right on the Ambalpady Bypass — easy access from Udupi city, Manipal, and Mangaluru road.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-icon">📞</div>
+      <div class="why-title">Two Lines, Always Open</div>
+      <div class="why-desc">Call 96636 19462 or 90356 40749. Mon to Sat, 10 AM to 6 PM — someone always picks up.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-cta" id="contact">
+  <div>
+    <div class="cta-title">VISIT US ON NH-66. WE'RE RIGHT HERE.</div>
+    <p class="cta-sub">Walk in or call us. Bulk orders, garage accounts, and delivery all handled personally by our team. Open Monday to Saturday.</p>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card" onclick="window.location.href='tel:9663619462'">
+      <div class="cc-icon">📞</div>
+      <div>
+        <div class="cc-label">Primary Phone</div>
+        <div class="cc-value">96636 19462</div>
+      </div>
+    </div>
+    <div class="contact-card" onclick="window.location.href='tel:9035640749'">
+      <div class="cc-icon">📞</div>
+      <div>
+        <div class="cc-label">Secondary Phone</div>
+        <div class="cc-value">90356 40749</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">📍</div>
+      <div>
+        <div class="cc-label">Address</div>
+        <div class="cc-value">Near Shamili Auditorium, Kalikamba Nagar,<br>NH-66 Ambalpady Bypass, Udupi – 576103</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">🕐</div>
+      <div>
+        <div class="cc-label">Business Hours</div>
+        <div class="cc-value">Mon–Sat: 10:00 AM – 6:00 PM<br><span style="font-size:0.8rem;opacity:0.7;">Sundays closed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP HINT -->
+<div class="map-hint">
+  <div class="map-address">
+    <strong>Al Basha Automobiles & Lubricants</strong>
+    Near Shamili Auditorium, Kalikamba Nagar, NH-66, Ambalpady Bypass, Udupi, Karnataka 576103
+  </div>
+  <button class="map-btn" onclick="window.open('https://maps.google.com/?q=Al+Basha+Automobiles+Lubricants+Udupi+NH66+Ambalpady+Bypass')">
+    📍 Open in Google Maps
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-wrap">
+    <div class="footer-logo">AL BASHA</div>
+    <div class="footer-logo-sub">Automobiles & Lubricants · Udupi, NH-66</div>
+  </div>
+  <div class="footer-copy">© 2025 Al Basha Automobiles & Lubricants.<br>Ambalpady Bypass, Udupi, Karnataka 576103</div>
+  <div class="footer-nums">
+    <div class="footer-num">📞 96636 19462</div>
+    <div class="footer-num">📞 90356 40749</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/919663619462" target="_blank" title="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
